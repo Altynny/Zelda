@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d1mpq4gbmmkuy" path="res://scenes/levels/level.gd" id="1_nsrm0"]
 [ext_resource type="TileSet" uid="uid://ba4bjc2w72roh" path="res://assets/tilesets/dungeon_tileset.tres" id="2_x42e6"]
 [ext_resource type="PackedScene" path="res://scenes/items/doorway.tscn" id="3_6761a"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/skeleton_1.tscn" id="4_enemy"]
 
 [node name="Level1" type="Node2D" unique_id=1353343624 node_paths=PackedStringArray("doorways")]
 script = ExtResource("1_nsrm0")
@@ -22,3 +23,6 @@ position = Vector2(176, 176)
 
 [node name="EastDoor" parent="." unique_id=433380363 instance=ExtResource("3_6761a")]
 position = Vector2(352, 176)
+
+[node name="Skeleton1" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(260, 60)

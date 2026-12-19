@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bdjegpylloilo"]
+
+[ext_resource type="Script" uid="uid://dyadrujpb1cpx" path="res://scenes/characters/enemies/skeleton.gd" id="1_enemy"]
+[ext_resource type="SpriteFrames" uid="uid://bs00kvs55j7q6" path="res://assets/Enemy_Animations_Set/skeleton_2_frames.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://bvktcmxq3ljvv" path="res://scenes/characters/health.gd" id="3_health"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+
+[node name="Skeleton2" type="CharacterBody2D" unique_id=905619030 groups=["enemies"]]
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_enemy")
+speed = 74.0
+aggro_radius = 200.0
+attack_range = 40.0
+hit_frames = PackedInt32Array(5, 10)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1720954636]
+position = Vector2(0, -10)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=153237887]
+shape = SubResource("CircleShape2D_enemy")
+
+[node name="Health" type="Node" parent="." unique_id=1881391607]
+script = ExtResource("3_health")
+max_health = 4
