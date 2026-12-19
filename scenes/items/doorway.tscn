@@ -5,6 +5,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_threshold"]
 size = Vector2(32, 96)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy_barrier"]
+size = Vector2(4, 96)
+
 [node name="Doorway" type="Area2D" unique_id=1596070325]
 process_physics_priority = 1
 collision_layer = 0
@@ -17,6 +20,13 @@ shape = SubResource("RectangleShape2D_threshold")
 
 [node name="Inside" type="Marker2D" parent="." unique_id=472826076]
 position = Vector2(-56, 0)
+
+[node name="EnemyBarrier" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyBarrier"]
+shape = SubResource("RectangleShape2D_enemy_barrier")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

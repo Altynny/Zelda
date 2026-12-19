@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/items/health_potion.gd" id="1_potion"]
+[ext_resource type="Texture2D" path="res://assets/items and trap_animation/flasks/flasks_1_1.png" id="frame_1"]
+[ext_resource type="Texture2D" path="res://assets/items and trap_animation/flasks/flasks_1_2.png" id="frame_2"]
+[ext_resource type="Texture2D" path="res://assets/items and trap_animation/flasks/flasks_1_3.png" id="frame_3"]
+[ext_resource type="Texture2D" path="res://assets/items and trap_animation/flasks/flasks_1_4.png" id="frame_4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_potion"]
+radius = 8.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_potion"]
+animations = [
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("frame_1")},
+{"duration": 1.0, "texture": ExtResource("frame_2")},
+{"duration": 1.0, "texture": ExtResource("frame_3")},
+{"duration": 1.0, "texture": ExtResource("frame_4")}
+], "loop": true, "name": &"idle", "speed": 7.0}
+]
+
+[node name="HealthPotion" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_potion")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_potion")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_potion")
+animation = &"idle"
+autoplay = "idle"

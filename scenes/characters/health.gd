@@ -40,3 +40,11 @@ func take_damage(amount: int) -> void:
 		damaged.emit()
 	else:
 		died.emit()
+
+func heal(amount: int) -> bool:
+	if amount <= 0 or not is_alive() or current >= max_health:
+		return false
+
+	current = mini(max_health, current + amount)
+	changed.emit(current, max_health)
+	return true

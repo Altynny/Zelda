@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/items/breakable_crate.gd" id="1_crate"]
+[ext_resource type="Script" path="res://scenes/characters/health.gd" id="2_health"]
+[ext_resource type="Texture2D" path="res://assets/items and trap_animation/box_2/box_2_1.png" id="frame_1"]
+[ext_resource type="Texture2D" path="res://assets/items and trap_animation/box_2/box_2_2.png" id="frame_2"]
+[ext_resource type="Texture2D" path="res://assets/items and trap_animation/box_2/box_2_3.png" id="frame_3"]
+[ext_resource type="Texture2D" path="res://assets/items and trap_animation/box_2/box_2_4.png" id="frame_4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
+size = Vector2(22, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_crate"]
+animations = [
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("frame_1")}
+], "loop": false, "name": &"idle", "speed": 5.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("frame_2")},
+{"duration": 1.0, "texture": ExtResource("frame_3")},
+{"duration": 1.0, "texture": ExtResource("frame_4")}
+], "loop": false, "name": &"break", "speed": 14.0}
+]
+
+[node name="Crate" type="StaticBody2D" groups=["player_damage_targets"]]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_crate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_crate")
+animation = &"idle"
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 1

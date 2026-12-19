@@ -6,6 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://8xnkrqvxypph" path="res://scenes/characters/player/player.tscn" id="4_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/defeat_menu.tscn" id="5_defeat"]
 [ext_resource type="Script" path="res://scenes/ui/health_hearts.gd" id="6_hearts"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_3.tscn" id="7_room"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_4.tscn" id="8_room"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_5.tscn" id="9_room"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_6.tscn" id="10_room"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_7.tscn" id="11_room"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_8.tscn" id="12_room"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_9.tscn" id="13_room"]
 
 [node name="World" type="Node2D" unique_id=929027307 node_paths=PackedStringArray("starting_room")]
 texture_filter = 1
@@ -17,11 +24,98 @@ starting_room = NodePath("Level1")
 [node name="EastDoor" parent="Level1" index="3" unique_id=433380363 node_paths=PackedStringArray("paired_door")]
 paired_door = NodePath("../../Level2/WestDoor")
 
+[node name="SouthDoor" parent="Level1" index="7" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level4/NorthDoor")
+
 [node name="Level2" parent="." unique_id=1887350732 instance=ExtResource("3_room")]
 position = Vector2(352, 0)
 
 [node name="WestDoor" parent="Level2" index="3" unique_id=1741756548 node_paths=PackedStringArray("paired_door")]
 paired_door = NodePath("../../Level1/EastDoor")
+
+[node name="EastDoor" parent="Level2" index="7" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level3/WestDoor")
+
+[node name="SouthDoor" parent="Level2" index="8" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level5/NorthDoor")
+
+[node name="Level3" parent="." instance=ExtResource("7_room")]
+position = Vector2(704, 0)
+
+[node name="SouthDoor" parent="Level3" index="3" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level6/NorthDoor")
+
+[node name="WestDoor" parent="Level3" index="4" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level2/EastDoor")
+
+[node name="Level4" parent="." instance=ExtResource("8_room")]
+position = Vector2(0, 352)
+
+[node name="NorthDoor" parent="Level4" index="3" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level1/SouthDoor")
+
+[node name="EastDoor" parent="Level4" index="4" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level5/WestDoor")
+
+[node name="SouthDoor" parent="Level4" index="5" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level7/NorthDoor")
+
+[node name="Level5" parent="." instance=ExtResource("9_room")]
+position = Vector2(352, 352)
+
+[node name="NorthDoor" parent="Level5" index="3" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level2/SouthDoor")
+
+[node name="EastDoor" parent="Level5" index="4" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level6/WestDoor")
+
+[node name="SouthDoor" parent="Level5" index="5" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level8/NorthDoor")
+
+[node name="WestDoor" parent="Level5" index="6" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level4/EastDoor")
+
+[node name="Level6" parent="." instance=ExtResource("10_room")]
+position = Vector2(704, 352)
+
+[node name="NorthDoor" parent="Level6" index="3" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level3/SouthDoor")
+
+[node name="SouthDoor" parent="Level6" index="4" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level9/NorthDoor")
+
+[node name="WestDoor" parent="Level6" index="5" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level5/EastDoor")
+
+[node name="Level7" parent="." instance=ExtResource("11_room")]
+position = Vector2(0, 704)
+
+[node name="NorthDoor" parent="Level7" index="3" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level4/SouthDoor")
+
+[node name="EastDoor" parent="Level7" index="4" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level8/WestDoor")
+
+[node name="Level8" parent="." instance=ExtResource("12_room")]
+position = Vector2(352, 704)
+
+[node name="NorthDoor" parent="Level8" index="3" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level5/SouthDoor")
+
+[node name="EastDoor" parent="Level8" index="4" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level9/WestDoor")
+
+[node name="WestDoor" parent="Level8" index="5" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level7/EastDoor")
+
+[node name="Level9" parent="." instance=ExtResource("13_room")]
+position = Vector2(704, 704)
+
+[node name="NorthDoor" parent="Level9" index="3" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level6/SouthDoor")
+
+[node name="WestDoor" parent="Level9" index="4" node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level8/EastDoor")
 
 [node name="Player" parent="." unique_id=1681815481 instance=ExtResource("4_player")]
 position = Vector2(176, 176)
@@ -46,3 +140,10 @@ script = ExtResource("6_hearts")
 
 [editable path="Level1"]
 [editable path="Level2"]
+[editable path="Level3"]
+[editable path="Level4"]
+[editable path="Level5"]
+[editable path="Level6"]
+[editable path="Level7"]
+[editable path="Level8"]
+[editable path="Level9"]

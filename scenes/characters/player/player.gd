@@ -94,11 +94,15 @@ func _on_animation_finished() -> void:
 
 
 func _swing_sword() -> void:
-	for node in get_tree().get_nodes_in_group(&"enemies"):
-		var enemy := node as Combatant
-		var to_enemy := (enemy.global_position - global_position).normalized()
-		if _attack_direction.dot(to_enemy) >= 0.25 and can_reach(enemy, sword_range):
-			enemy.health.take_damage(sword_damage)
+	for node in get_tree().get_nodes_in_group(&"player_damage_targets"):
+		var target := node as CollisionObject2D
+		if target == null:
+			continue
+
+		var to_target := (target.global_position - global_position).normalized()
+		if _attack_direction.dot(to_target) >= 0.25 and can_reach(target, sword_range):
+			var target_health := target.get_node("Health") as CombatHealth
+			target_health.take_damage(sword_damage)
 
 
 func _shoot_arrow() -> void:
