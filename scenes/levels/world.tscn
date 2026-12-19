@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ch3a1ycqgqtcd"]
+
+[ext_resource type="Script" uid="uid://c8s6c4cc700o" path="res://scenes/levels/world.gd" id="1_world"]
+[ext_resource type="PackedScene" uid="uid://buw62qu58okjm" path="res://scenes/levels/level_1.tscn" id="2_room"]
+[ext_resource type="PackedScene" uid="uid://cshshitynbxt4" path="res://scenes/levels/level_2.tscn" id="3_room"]
+[ext_resource type="PackedScene" uid="uid://8xnkrqvxypph" path="res://scenes/characters/player/player.tscn" id="4_player"]
+
+[node name="World" type="Node2D" unique_id=929027307 node_paths=PackedStringArray("starting_room")]
+texture_filter = 1
+script = ExtResource("1_world")
+starting_room = NodePath("Level1")
+
+[node name="Level1" parent="." unique_id=1880182063 instance=ExtResource("2_room")]
+
+[node name="EastDoor" parent="Level1" index="3" unique_id=433380363 node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level2/WestDoor")
+
+[node name="Level2" parent="." unique_id=1887350732 instance=ExtResource("3_room")]
+position = Vector2(352, 0)
+
+[node name="WestDoor" parent="Level2" index="3" unique_id=1741756548 node_paths=PackedStringArray("paired_door")]
+paired_door = NodePath("../../Level1/EastDoor")
+
+[node name="Player" parent="." unique_id=1681815481 instance=ExtResource("4_player")]
+position = Vector2(176, 176)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=546201676]
+position = Vector2(176, 176)
+process_callback = 0
+
+[editable path="Level1"]
+[editable path="Level2"]

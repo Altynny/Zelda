@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d06jntyhfmdfa"]
+
+[ext_resource type="Script" uid="uid://qi1omrk8yh6j" path="res://scenes/items/doorway.gd" id="1_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_threshold"]
+size = Vector2(32, 96)
+
+[node name="Doorway" type="Area2D" unique_id=1596070325]
+process_physics_priority = 1
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_door")
+
+[node name="Threshold" type="CollisionShape2D" parent="." unique_id=1457473918]
+shape = SubResource("RectangleShape2D_threshold")
+
+[node name="Inside" type="Marker2D" parent="." unique_id=472826076]
+position = Vector2(-56, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
